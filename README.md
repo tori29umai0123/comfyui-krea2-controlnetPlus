@@ -1,6 +1,6 @@
 # ComfyUI Krea2 Control Plus
 
-Chinese documentation: [README_zh.md](README_zh.md)
+Language: [English](README.md) | [日本語](README_ja.md)
 
 Plus fork of comfyui-krea2-controlnet. Native-style ComfyUI nodes for Krea2 Control LoRA inference with start_percent and end_percent controls on the LoRA loader. The plugin keeps ComfyUI's built-in Krea2 inference path intact, uses the expanded input projection from the LoRA checkpoint during sampling, and injects a VAE-encoded control latent.
 <img width="4259" height="2044" alt="Krea2t_00048_" src="https://github.com/user-attachments/assets/9b7390fb-420c-4b15-8c5b-88a24969280e" />
@@ -12,6 +12,12 @@ Plus fork of comfyui-krea2-controlnet. Native-style ComfyUI nodes for Krea2 Cont
 - `Krea2 Control Plus LoRA Loader`: loads a Krea2 Control LoRA from `models/loras`, applies compatible block LoRA weights to the Krea2 model, prepares the expanded input projection, and registers the sampling wrapper. `start_percent` and `end_percent` control when the control-latent projection is active during sampling.
 - `Krea2 Control Plus Image Encode`: encodes any control `IMAGE` with the supplied Krea2/Qwen VAE. It can consume outputs from [`comfyui_controlnet_aux`](https://github.com/Fannovel16/comfyui_controlnet_aux) preprocessors such as Depth Anything, Canny, OpenPose, lineart, and normal maps, but it does not import or call `comfyui_controlnet_aux`.
 - `Krea2 Control Plus Apply`: converts the encoded control latent into the Krea2 latent space and attaches it to the model after the Control LoRA has been loaded.
+
+## Plus Feature
+
+![Krea2 Control Plus LoRA Loader start and end percent controls](plus.png)
+
+`Krea2 Control Plus LoRA Loader` adds `start_percent` and `end_percent` so you can choose exactly which part of the denoising process uses the control latent. For example, `start_percent=0.0` and `end_percent=1.0` applies control for the full sampling run, while a narrower range limits the control effect to only that portion of the steps.
 
 ## Basic Workflow
 <img width="2018" height="721" alt="8c831c0055122b8090e69e2dd97cbce5" src="https://github.com/user-attachments/assets/1859f3d0-eb56-4729-abc2-8757af77bc34" />
