@@ -15,9 +15,15 @@ Plus fork of comfyui-krea2-controlnet. Native-style ComfyUI nodes for Krea2 Cont
 
 ## Plus Feature
 
-![Krea2 Control Plus LoRA Loader start and end percent controls](plus.png)
+![Krea2 Control Plus LoRA Loader start and end percent controls](sample/plus.png)
 
 `Krea2 Control Plus LoRA Loader` adds `start_percent` and `end_percent` so you can choose exactly which part of the denoising process uses the control latent. For example, `start_percent=0.0` and `end_percent=1.0` applies control for the full sampling run, while a narrower range limits the control effect to only that portion of the steps.
+
+## Sample
+
+| Input image | Output image |
+| --- | --- |
+| ![Input control image](sample/input.png) | ![Krea2 Control Plus output image](sample/output.png) |
 
 ## Basic Workflow
 <img width="2018" height="721" alt="8c831c0055122b8090e69e2dd97cbce5" src="https://github.com/user-attachments/assets/1859f3d0-eb56-4729-abc2-8757af77bc34" />
@@ -27,6 +33,8 @@ Plus fork of comfyui-krea2-controlnet. Native-style ComfyUI nodes for Krea2 Cont
 3. Load the Krea2 Control LoRA with `Krea2 Control Plus LoRA Loader`.
 4. Attach the encoded latent with `Krea2 Control Plus Apply`.
 5. Send the resulting model to your sampler.
+
+Example workflow: [`example_workflows/Krea2Controlnet.json`](example_workflows/Krea2Controlnet.json)
 
 `Krea2 Control Plus Apply` is required after the loader. If the Control LoRA is loaded without an attached control latent, sampling fails instead of silently running a partially patched model.
 

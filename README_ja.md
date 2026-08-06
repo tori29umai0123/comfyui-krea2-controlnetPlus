@@ -16,7 +16,7 @@ Language: [English](README.md) | [日本語](README_ja.md)
 
 ## Plus機能
 
-![Krea2 Control Plus LoRA Loaderの開始パーセントと終了パーセント設定](plus.png)
+![Krea2 Control Plus LoRA Loaderの開始パーセントと終了パーセント設定](sample/plus.png)
 
 `Krea2 Control Plus LoRA Loader` では `start_percent` と `end_percent` を指定できます。これにより、デノイズ処理のどの区間でcontrol latentを効かせるかを調整できます。
 
@@ -25,6 +25,12 @@ Language: [English](README.md) | [日本語](README_ja.md)
 - 例として `start_percent=0.2`、`end_percent=0.7` にすると、サンプリング全体の20%から70%の区間だけcontrol latent projectionが有効になります。
 
 指定範囲の外では、control tokenを注入せず、元のKrea2 input projectionで処理します。LoRA block weight自体は `ModelPatcher` 経由で読み込まれ、`start_percent` / `end_percent` はcontrol latent projectionの有効区間を制御します。
+
+## サンプル
+
+| 入力画像 | 出力画像 |
+| --- | --- |
+| ![入力control画像](sample/input.png) | ![Krea2 Control Plus出力画像](sample/output.png) |
 
 ## 基本ワークフロー
 
@@ -35,6 +41,8 @@ Language: [English](README.md) | [日本語](README_ja.md)
 3. `Krea2 Control Plus LoRA Loader` でKrea2 Control LoRAを読み込みます。
 4. `Krea2 Control Plus Apply` でエンコード済みcontrol latentをMODELへ接続します。
 5. 出力されたMODELをsamplerへ送ります。
+
+サンプルワークフロー: [`example_workflows/Krea2Controlnet.json`](example_workflows/Krea2Controlnet.json)
 
 `Krea2 Control Plus Apply` はloaderの後に必ず必要です。Control LoRAだけを読み込み、control latentが接続されていない場合は、部分的にpatchされたモデルとして黙って動くのではなくエラーになります。
 
